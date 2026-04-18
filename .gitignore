@@ -1,0 +1,39 @@
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+venv/
+env/
+ENV/
+.venv/
+
+hybrid_resnet_densenet_checkpoint.pth
+best_hybrid_resnet_densenet.pth
+
+/train
+/valid
+
+# Media & Static (optional depending on setup)
+media/
+staticfiles/
+
+# ----------------------
+# Environment variables
+# ----------------------
+.env
+.env.*
+
+# ----------------------
+# VS Code / IDE
+# ----------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+
+
+

@@ -1,0 +1,323 @@
+/* Softer, more balanced professional UI CSS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #4A7A59;     /* Soft natural green */
+    --primary-light: #6C9B7A;     /* Muted lighter green */
+    --background-color: #F8F9F8;  /* Very soft off-white to reduce contrast */
+    --card-bg: #FFFFFF;
+    --text-main: #333C35;         /* Soft dark for readable text */
+    --text-muted: #6B756D;        /* Gentle grey-green */
+    --border-radius: 12px;
+    --box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    --border-soft: 1px solid #EBEBEB;
+    --transition: all 0.2s ease-in-out;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--card-bg);
+    border-bottom: var(--border-soft);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap; /* Prevents overflow */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* Container */
+.container {
+    padding: 3rem 5%;
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Typography Classes */
+.text-gradient {
+    color: var(--primary-color);
+}
+
+.title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    color: var(--text-main);
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3D664A; /* Slightly darker on hover */
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    border: var(--border-soft);
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Grid Layouts safely wrapped */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Metrics Box Layout */
+.metric-box {
+    text-align: center;
+    padding: 2rem;
+    border-top: 4px solid var(--primary-light);
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: var(--border-soft);
+}
+.metric-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+.metric-label {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Uploader Zone */
+.upload-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--border-radius);
+    padding: 3rem 1rem;
+    text-align: center;
+    background: #F8FAFC;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--primary-light);
+    background: #F1F4F2;
+}
+
+.upload-zone i {
+    font-size: 3rem;
+    color: #94A3B8;
+    margin-bottom: 1rem;
+}
+
+.upload-zone input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.preview-container {
+    margin-top: 1.5rem;
+    text-align: center;
+    display: none;
+}
+.preview-container img {
+    max-width: 100%;
+    max-height: 350px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: var(--border-soft);
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    background-color: #E2E8F0;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    display: none;
+    height: 12px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    display: none;
+    text-align: center;
+}
+
+/* Result Box */
+.result-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    display: none;
+    text-align: center;
+    border: 1px solid #D1E5D5;
+}
+
+.result-success {
+    background-color: #F0F7F2;
+    color: #2F4D37;
+}
+
+.result-success h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.result-success p.pred-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    color: var(--primary-color);
+}
+
+/* Hero Section standard layout */
+.hero-section {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking down safely on mobile */
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem 0;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero-image-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero-img {
+    width: 100%;
+    border-radius: 12px;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: var(--border-soft);
+}

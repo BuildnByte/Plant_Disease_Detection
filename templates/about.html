@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <h1 class="title">About The <span class="text-gradient">Project</span></h1>
+        <p class="subtitle">Understanding the Data Behind the AI</p>
+    </div>
+
+    <div class="card" style="margin-bottom: 5rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;"><i class="fa-solid fa-database"></i> The Dataset</h3>
+        <p style="font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem; color: var(--text-muted);">
+            The neural network powering this application was trained on a robust dataset containing approximately <strong>87,000 high-quality RGB images</strong> of crop leaves. These images represent both healthy and diseased plants, spanning across <strong>38 distinct classification categories</strong>.
+        </p>
+        <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-muted);">
+            To ensure reliable real-world performance, the dataset was subjected to offline augmentation. It is partitioned into an <strong>80/20 train-validation split</strong> to maximize model generalization. The original dataset foundation is based on the widely recognized <strong>PlantVillage</strong> dataset, which is heavily utilized in the agricultural AI research community.
+        </p>
+    </div>
+
+    <h2 class="title" style="font-size: 2.5rem; text-align: center; margin-bottom: 3rem;">Data Distribution</h2>
+    
+    <div class="grid-3" style="margin-top: 0;">
+        <div class="metric-box">
+            <div class="metric-value">70,295</div>
+            <div class="metric-label">Training Images</div>
+            <p style="color: var(--primary-light); font-weight: 600; margin-top: 10px;">80% of Data</p>
+        </div>
+        <div class="metric-box">
+            <div class="metric-value">17,572</div>
+            <div class="metric-label">Validation Images</div>
+            <p style="color: var(--primary-light); font-weight: 600; margin-top: 10px;">20% of Data</p>
+        </div>
+        <div class="metric-box">
+            <div class="metric-value">33</div>
+            <div class="metric-label">Test Images</div>
+            <p style="color: var(--primary-light); font-weight: 600; margin-top: 10px;">For Independent Validation</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

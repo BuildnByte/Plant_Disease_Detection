@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+    <h1 class="title">Disease <span class="text-gradient">Recognition Center</span></h1>
+    <p class="subtitle">Upload an image of a plant leaf to detect potential diseases.</p>
+</div>
+
+<div class="card" style="margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+    <div class="upload-wrapper">
+        <label for="file-upload" class="upload-zone" id="drop-zone">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h3 style="color: var(--text-main); font-size: 1.8rem; margin-bottom: 10px;">Drag & Drop Image Here</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">or click to browse your files</p>
+            <span class="btn btn-primary" style="padding: 0.8rem 2rem; font-size: 1.1rem;">Select Image</span>
+            <input type="file" id="file-upload" accept="image/jpeg, image/png, image/jpg">
+        </label>
+        
+        <div id="preview-container" class="preview-container">
+            <h4 style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.2rem;">Image Selected:</h4>
+            <img id="preview-image" src="" alt="Preview">
+            
+            <div style="margin-top: 2.5rem;">
+                <button id="predict-btn" class="btn btn-primary" style="display: none; width: 100%; max-width: 400px; font-size: 1.2rem;">
+                    <i class="fa-solid fa-magnifying-glass" style="margin-right: 10px;"></i> Run Diagnostic Scanner
+                </button>
+            </div>
+        </div>
+
+        <div id="progress-container" class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="progress-text" class="progress-text">Initializing...</p>
+
+        <div id="result-box" class="result-box" style="display: none;">
+            <h3 style="margin-bottom: 10px;">Diagnosis Complete</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.2rem;">Subject Identified As:</p>
+            <p id="result-text" class="pred-text" style="font-weight: 800; font-size: 2.5rem; color: var(--primary-color);"></p>
+
+            <div id="solution-container" style="display: none; margin-top: 25px; text-align: left; background: rgba(76, 175, 80, 0.1); padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary-color);">
+                <h4 style="margin-bottom: 10px; color: var(--text-main);"><i class="fa-solid fa-stethoscope" style="margin-right: 8px;"></i>Recommended Treatment</h4>
+                <p id="solution-text" style="color: var(--text-muted); font-size: 1.1rem; white-space: pre-wrap; line-height: 1.6;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
